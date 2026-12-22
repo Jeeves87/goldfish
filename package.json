@@ -1,0 +1,79 @@
+{
+  "name": "goldfish",
+  "productName": "Goldfish",
+  "version": "0.1.0",
+  "description": "Commander deck library, a rules-enforced table against AI opponents, and a career mode.",
+  "main": "./out/main/index.js",
+  "author": "Kalev",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev -w",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "bridge": "node scripts/ensure-bridge.mjs",
+    "test": "node --test \"test/*.test.mts\"",
+    "dist": "npm run bridge && npm run typecheck && npm run build && electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "dev.kalev.goldfish",
+    "productName": "Goldfish",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "extraResources": [
+      {
+        "from": "forge-bridge/build",
+        "to": "forge-bridge",
+        "filter": [
+          "atlis-forge-bridge*.jar"
+        ]
+      },
+      {
+        "from": "forge-bridge",
+        "to": "forge-bridge",
+        "filter": [
+          "LICENSE",
+          "README.md",
+          "src/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "resources/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Goldfish-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/node": "^25.9.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^42.11.18",
+    "electron-builder": "^26.15.2",
+    "electron-vite": "^5.0.0",
+    "lucide-react": "^1.17.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.5"
+  },
+  "overrides": {
+    "form-data": "4.0.6",
+    "undici": "7.28.0",
+    "esbuild": "0.28.1"
+  }
+}

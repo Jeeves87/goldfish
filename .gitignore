@@ -1,0 +1,12 @@
+node_modules/
+out/
+release/
+*.log
+*.tsbuildinfo
+.DS_Store
+.vs/
+
+# The compiled bridge jar is checked in on purpose; its class files are not.
+forge-bridge/build/classes/
+forge-bridge/build/sources.txt
+forge-bridge/logs/

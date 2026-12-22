@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink-950: #07090d;
+  --color-ink-900: #0b0d12;
+  --color-ink-850: #0e1118;
+  --color-ink-800: #11141c;
+  --color-ink-700: #161a24;
+  --color-ink-600: #1e2330;
+  --color-ink-500: #2a3040;
+  --color-mist-500: #525b70;
+  --color-mist-400: #8b93a7;
+  --color-mist-300: #aeb6c8;
+  --color-mist-100: #e8eaf0;
+  --color-volt-500: #7c5cff;
+  --color-volt-400: #9d85ff;
+  --color-pulse-400: #22d3ee;
+  --color-ember-400: #fb923c;
+  --color-ok-400: #34d399;
+  --color-danger-400: #f87171;
+  --font-sans: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-ink-900);
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+::selection { background: color-mix(in srgb, var(--color-volt-500) 40%, transparent); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--color-ink-500); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-mist-500); }
+::-webkit-scrollbar-track { background: transparent; }
+
+.titlebar-drag { -webkit-app-region: drag; }
+.titlebar-nodrag { -webkit-app-region: no-drag; }
+/* a draggable bar's controls still have to take clicks */
+.titlebar-drag :is(button, input, a, select, textarea, [role='button']) { -webkit-app-region: no-drag; }
