@@ -28,7 +28,8 @@ and Forge 2.0.16 (other Forge versions won't work, because the table talks to
 Forge's internals). Either install them yourself, and the **Setup** tab finds
 them or lets you pick the folder, or click **Install Java and Forge** there.
 
-To build your own installer, run `npm run dist`. It ends up in `release/`.
+To build a Windows installer, run `npm run dist`. It ends up in `release/`. It
+isn't code-signed, so SmartScreen may warn about an unknown publisher.
 
 ## What to check first
 
@@ -50,11 +51,6 @@ To build your own installer, run `npm run dist`. It ends up in `release/`.
   tracking.
 - **`npm audit` reports known issues** in `electron-builder`'s dependencies.
   Only `npm run dist` uses those.
-
-## Windows installer
-
-If you'd rather not build it, the Releases page has `Goldfish-Setup-<version>.exe`.
-It isn't code-signed, so SmartScreen may warn about an unknown publisher.
 
 ## Goldfish a deck
 
