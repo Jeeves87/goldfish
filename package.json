@@ -8,6 +8,7 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "scripts": {
+    "predev": "install-electron",
     "dev": "electron-vite dev -w",
     "build": "electron-vite build",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
@@ -70,10 +71,5 @@
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
     "vite": "^7.3.5"
-  },
-  "overrides": {
-    "form-data": "4.0.6",
-    "undici": "7.28.0",
-    "esbuild": "0.28.1"
   }
 }
